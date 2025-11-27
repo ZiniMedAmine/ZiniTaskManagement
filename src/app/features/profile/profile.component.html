@@ -1,0 +1,35 @@
+<section class="profile-page">
+  <div class="section-header">
+    <div>
+      <p class="muted-text">Account</p>
+      <h2 class="headline">Profile settings</h2>
+    </div>
+    <a class="btn btn-secondary" routerLink="/app/profile/change-password">Change password</a>
+  </div>
+
+  <div class="card profile-card">
+    <form [formGroup]="form" (ngSubmit)="save()" novalidate>
+      <div class="form-field" [class.has-error]="showError('fullName')">
+        <label for="fullName">Full name</label>
+        <input id="fullName" type="text" formControlName="fullName" />
+        <div class="form-error" *ngIf="showError('fullName')">
+          Please enter at least 3 characters.
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label for="email">Email</label>
+        <input id="email" type="email" formControlName="email" [disabled]="true" />
+      </div>
+
+      <div class="inline-alert error" *ngIf="errorMessage() as error">{{ error }}</div>
+      <div class="inline-alert success" *ngIf="successMessage() as success">{{ success }}</div>
+
+      <div class="form-actions">
+        <button class="btn btn-primary" type="submit" [disabled]="isSaving()">
+          {{ isSaving() ? 'Saving…' : 'Save changes' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</section>

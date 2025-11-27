@@ -1,0 +1,59 @@
+<section class="auth-page">
+  <div class="card auth-card">
+    <div>
+      <p class="eyebrow">Create account</p>
+      <h1>Join the Task Manager</h1>
+      <p class="muted-text">Plan tasks, hit deadlines, and avoid context switching.</p>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <div class="form-field" [class.has-error]="showError('fullName')">
+        <label for="fullName">Full name</label>
+        <input id="fullName" type="text" placeholder="John Doe" formControlName="fullName" />
+        <div class="form-error" *ngIf="showError('fullName')">
+          Please use at least 3 characters.
+        </div>
+      </div>
+
+      <div class="form-field" [class.has-error]="showError('email')">
+        <label for="email">Email address</label>
+        <input id="email" type="email" placeholder="you@example.com" formControlName="email" />
+        <div class="form-error" *ngIf="showError('email')">Please enter a valid email.</div>
+      </div>
+
+      <div class="two-column">
+        <div class="form-field" [class.has-error]="showError('password')">
+          <label for="password">Password</label>
+          <input id="password" type="password" formControlName="password" placeholder="••••••••" />
+          <div class="form-error" *ngIf="showError('password')">
+            Minimum 6 characters required.
+          </div>
+        </div>
+
+        <div class="form-field" [class.has-error]="showError('confirmPassword') || form.hasError('mismatch')">
+          <label for="confirmPassword">Confirm password</label>
+          <input
+            id="confirmPassword"
+            type="password"
+            formControlName="confirmPassword"
+            placeholder="Repeat password"
+          />
+          <div class="form-error" *ngIf="form.hasError('mismatch')">
+            Passwords must match.
+          </div>
+        </div>
+      </div>
+
+      <div class="inline-alert error" *ngIf="errorMessage() as error">{{ error }}</div>
+
+      <button class="btn btn-primary" type="submit" [disabled]="isSubmitting()">
+        {{ isSubmitting() ? 'Creating account…' : 'Create account' }}
+      </button>
+    </form>
+
+    <p class="auth-alt">
+      Already have an account?
+      <a routerLink="/auth/login">Sign in</a>
+    </p>
+  </div>
+</section>

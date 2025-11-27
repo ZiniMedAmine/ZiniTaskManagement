@@ -1,0 +1,50 @@
+<section class="task-page">
+  <div class="section-header">
+    <div>
+      <p class="muted-text">Hello {{ userName() }}</p>
+      <h2 class="headline">Your tasks</h2>
+    </div>
+    <button class="btn btn-primary" type="button" (click)="navigateToEditor()">
+      + Add task
+    </button>
+  </div>
+
+  <div class="inline-alert error" *ngIf="errorMessage() as error">{{ error }}</div>
+
+  <div class="card" *ngIf="isLoading()">Getting your tasks...</div>
+
+  <ng-container *ngIf="!isLoading()">
+    <div class="task-grid" *ngIf="tasks().length; else emptyState">
+      <article
+        class="task-card"
+        *ngFor="let task of tasks(); trackBy: trackByTask"
+        [class.overdue]="isOverdue(task)"
+      >
+        <div class="task-card__deadline">
+          <span>{{ task.deadline | date: 'EEEE, MMM d' }}</span>
+          <span class="pill" *ngIf="isOverdue(task)">Overdue</span>
+        </div>
+        <h3>{{ task.title }}</h3>
+        <p class="task-card__description">{{ task.description }}</p>
+        <div class="task-card__actions">
+          <button class="btn btn-secondary btn-small" type="button" (click)="navigateToEditor(task)">
+            Edit
+          </button>
+          <button class="btn btn-danger btn-small" type="button" (click)="deleteTask(task)">
+            Delete
+          </button>
+        </div>
+      </article>
+    </div>
+  </ng-container>
+
+  <ng-template #emptyState>
+    <div class="card empty-state">
+      <h3>No tasks yet</h3>
+      <p class="muted-text">Create your first task and stay on track.</p>
+      <button class="btn btn-primary" type="button" (click)="navigateToEditor()">
+        Create task
+      </button>
+    </div>
+  </ng-template>
+</section>

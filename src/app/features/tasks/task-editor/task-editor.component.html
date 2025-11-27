@@ -1,0 +1,45 @@
+<section class="card task-editor">
+  <a class="back-link" routerLink="/app/tasks">← Back to tasks</a>
+  <h2 class="headline">{{ isEditMode() ? 'Edit task' : 'Create a new task' }}</h2>
+  <p class="muted-text">Give your task a clear title and deadline to stay accountable.</p>
+
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <div class="form-field" [class.has-error]="showError('title')">
+      <label for="title">Title</label>
+      <input id="title" type="text" placeholder="Write report" formControlName="title" />
+      <div class="form-error" *ngIf="showError('title')">
+        Please enter at least 3 characters.
+      </div>
+    </div>
+
+    <div class="form-field" [class.has-error]="showError('description')">
+      <label for="description">Description</label>
+      <textarea
+        id="description"
+        rows="4"
+        placeholder="Add the steps or extra context for this task"
+        formControlName="description"
+      ></textarea>
+      <div class="form-error" *ngIf="showError('description')">
+        Please describe the task (max 1000 characters).
+      </div>
+    </div>
+
+    <div class="form-field" [class.has-error]="showError('deadline')">
+      <label for="deadline">Deadline</label>
+      <input id="deadline" type="date" formControlName="deadline" [attr.min]="minDate" />
+      <div class="form-error" *ngIf="showError('deadline')">
+        Please provide a valid deadline.
+      </div>
+    </div>
+
+    <div class="inline-alert error" *ngIf="errorMessage() as error">{{ error }}</div>
+
+    <div class="form-actions">
+      <a class="btn btn-secondary" routerLink="/app/tasks">Cancel</a>
+      <button class="btn btn-primary" type="submit" [disabled]="isSubmitting()">
+        {{ isSubmitting() ? 'Saving…' : isEditMode() ? 'Save changes' : 'Create task' }}
+      </button>
+    </div>
+  </form>
+</section>
